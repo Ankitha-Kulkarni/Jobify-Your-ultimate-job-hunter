@@ -1,0 +1,19 @@
+# Copy to profile.yaml and edit.
+name: Your Name
+cv_path: cv.md                 # .md / .txt (or .pdf with: pip install "jobhunter[pdf]")
+target_roles:
+  - Software Engineer Intern
+  - Security Analyst Intern
+skills:
+  - python
+  - sql
+  - data analysis
+  - security
+preferences:
+  locations: [Bengaluru, Remote]
+  min_salary: null             # e.g. "INR 25000/month" - free text, shown to the LLM
+  work_mode: any               # remote | hybrid | onsite | any
+  interests: [cybersecurity, data analytics]
+deal_breakers:                 # any hit caps the score at 2.0
+  - unpaid
+  - 5+ years

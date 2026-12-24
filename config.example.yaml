@@ -1,0 +1,25 @@
+# Copy to config.yaml and edit.
+# Model strings follow LiteLLM format: "<provider>/<model>"
+#   anthropic/claude-sonnet-4-6 | openai/gpt-4o | gemini/<model-name> | ollama/llama3.1
+# Use "mock" to run without any LLM (canned output, for trying the pipeline / tests).
+llm:
+  scoring:
+    model: mock
+    temperature: 0.1
+    max_context_chars: 12000
+  writing:
+    model: mock
+    temperature: 0.4
+    max_context_chars: 12000
+
+scoring:
+  apply_threshold: 4.0          # jobs scoring below this are recommended "skip"
+  prefilter_min_overlap: 0.03   # cheap keyword filter before spending LLM calls
+  weights:
+    skills_match: 0.40
+    role_fit: 0.20
+    logistics_fit: 0.20
+    growth_interest: 0.20
+
+# Optional: directory with your own prompt files (score.md, tailor_cv.md, ...) overriding the defaults.
+prompts_dir: null

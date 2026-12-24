@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+/config.yaml
+/profile.yaml
+/cv.md
+/cv.txt
+/output/
+/jobs/
+.venv/
+dist/
+*.egg-info/

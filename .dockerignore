@@ -1,0 +1,11 @@
+.git
+.venv
+__pycache__
+*.pyc
+output
+jobs
+config.yaml
+profile.yaml
+cv.md
+.env
+tests

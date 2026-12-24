@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jobhunter"
+version = "0.1.0"
+description = "Open-source, LLM-agnostic job scoring and application-prep assistant. Never submits applications."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "pydantic>=2.0",
+  "pyyaml>=6.0",
+  "litellm>=1.40",
+]
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4.0"]
+web = ["fastapi>=0.110", "uvicorn[standard]>=0.29"]
+dev = ["pytest>=7.0", "httpx>=0.27"]
+
+[project.scripts]
+jobhunter = "jobhunter.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["jobhunter*"]
+
+[tool.setuptools.package-data]
+jobhunter = ["prompts/*.md", "web/static/*"]

@@ -1,0 +1,14 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: jobhunter
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      # Personal deployment: a shared access code protects the app. Find the generated value in the
+      # Render dashboard (Environment tab). Delete this var for a public, bring-your-own-key deployment.
+      - key: JOBHUNTER_ACCESS_TOKEN
+        generateValue: true
+      - key: JOBHUNTER_RATE_LIMIT
+        value: "60"

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobHunter</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>JobHunter</h1>
+    <p class="sub">Score jobs against your CV, prepare applications, and press send yourself.</p>
+  </div>
+  <div class="funnel" id="funnel"></div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <button class="tab active" data-tab="setup">1. Your details</button>
+  <button class="tab" data-tab="jobs">2. Jobs <span class="count" id="jobcount">0</span></button>
+  <button class="tab" data-tab="ranked">3. Results</button>
+</nav>
+
+<main>
+  <!-- SETUP -->
+  <section id="tab-setup" class="panel">
+    <div class="grid2">
+      <div class="card">
+        <h2>Your CV</h2>
+        <label>Paste your CV (plain text or Markdown)
+          <textarea data-k="cv" rows="16" placeholder="Name&#10;Education&#10;Skills&#10;Projects&#10;..."></textarea>
+        </label>
+        <label>Or load a .txt / .md file
+          <input type="file" id="cvfile" accept=".txt,.md,text/plain,text/markdown">
+        </label>
+      </div>
+      <div class="card">
+        <h2>What you're looking for</h2>
+        <label>Target roles (comma separated)<input data-k="roles" placeholder="Security Analyst Intern, Data Analyst Intern"></label>
+        <label>Your skills (comma separated)<input data-k="skills" placeholder="python, sql, siem, networking"></label>
+        <label>Interests<input data-k="interests" placeholder="cybersecurity, data analytics"></label>
+        <label>Preferred locations<input data-k="locations" placeholder="Bengaluru, Remote"></label>
+        <div class="row2">
+          <label>Work mode
+            <select data-k="workMode"><option>any</option><option>remote</option><option>hybrid</option><option>onsite</option></select>
+          </label>
+          <label>Minimum pay (free text)<input data-k="minSalary" placeholder="e.g. 20000/month"></label>
+        </div>
+        <label>Deal-breakers (any match caps the score at 2)<input data-k="dealBreakers" placeholder="unpaid, 5+ years"></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Model</h2>
+      <div class="row3">
+        <label>Model
+          <input data-k="model" list="models" placeholder="mock">
+          <datalist id="models">
+            <option value="mock"></option>
+            <option value="anthropic/claude-sonnet-4-6"></option>
+            <option value="openai/gpt-4o"></option>
+          </datalist>
+        </label>
+        <label>API key (kept only in this tab's session)
+          <input id="apikey" type="password" autocomplete="off" placeholder="sk-...  (not needed for mock)">
+        </label>
+        <label>Apply threshold (0-5)
+          <input data-k="threshold" type="number" min="0" max="5" step="0.1">
+        </label>
+      </div>
+      <div class="row2">
+        <label>Access code (only if your host requires one)<input data-k="access" type="password" autocomplete="off"></label>
+        <label class="check"><input data-k="skipPrefilter" type="checkbox"> Skip the free keyword prefilter (score every job with the model)</label>
+      </div>
+      <p class="hint">"mock" runs without any AI so you can try the interface. Your CV is sent only to the server running this app and to the model provider you choose. Nothing is stored on the server.</p>
+    </div>
+    <div class="actions"><button class="primary" data-go="jobs">Next: add jobs</button></div>
+  </section>
+
+  <!-- JOBS -->
+  <section id="tab-jobs" class="panel" hidden>
+    <div class="grid2">
+      <div class="card">
+        <h2>Add a job</h2>
+        <p class="hint">Paste any posting (including ones you find on LinkedIn). Job boards' terms usually forbid scraping, so this tool takes what you paste.</p>
+        <div class="row2">
+          <label>Title<input id="j-title"></label>
+          <label>Company<input id="j-company"></label>
+        </div>
+        <div class="row2">
+          <label>Location<input id="j-location"></label>
+          <label>Link<input id="j-url" placeholder="https://..."></label>
+        </div>
+        <label>Description<textarea id="j-desc" rows="8"></textarea></label>
+        <div class="actions"><button class="primary" id="add-job">Add job</button></div>
+      </div>
+      <div class="card">
+        <h2>Import from a Greenhouse board</h2>
+        <p class="hint">Uses Greenhouse's public job-board API. Enter the board token from a company's careers URL (boards.greenhouse.io/<b>token</b>).</p>
+        <div class="row2">
+          <label>Board token<input id="board" placeholder="e.g. anthropic"></label>
+          <label>&nbsp;<button id="fetch-board">Fetch jobs</button></label>
+        </div>
+        <h2 class="mt">Your list</h2>
+        <div id="joblist"></div>
+        <div class="actions"><button id="clear-jobs" class="ghost">Clear all</button><button class="primary" data-go="ranked">Next: score</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RANKED -->
+  <section id="tab-ranked" class="panel" hidden>
+    <div class="card">
+      <div class="toolbar">
+        <button class="primary" id="score-new">Score new jobs</button>
+        <button id="score-all">Re-score all</button>
+        <button id="export" class="ghost">Export CSV</button>
+        <span id="progress-text" class="hint"></span>
+      </div>
+      <div class="bar" id="progress" hidden><span id="progress-fill"></span></div>
+    </div>
+    <div id="ranked-list"></div>
+  </section>
+</main>
+
+<footer>
+  <p>JobHunter never submits applications. Review everything it writes, check the CV diff for anything that isn't true, then apply yourself.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js" defer></script>
+</body>
+</html>
